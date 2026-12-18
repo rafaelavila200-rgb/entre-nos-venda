@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entre Nós: baralho terapêutico</title>
 <meta name="robots" content="noindex"><!-- versão de teste: tirar quando for ao ar de verdade -->
-<meta name="claude:search" content="Página de venda do baralho terapêutico Entre Nós, um PDF com 100 cartas de perguntas para psicólogos usarem nas sessões. Mostra as cartas, os 7 temas, os complementos (versão para imprimir e kit de exercícios), a autora e as dúvidas frequentes. Visual em bordô e creme, como uma landing page de infoproduto.">
+<meta name="claude:search" content="Página de venda do baralho terapêutico Entre Nós, um PDF com 100 cartas de perguntas para psicólogos usarem nas sessões. Mostra as cartas, os 7 temas, como usar, a oferta, a autora e as dúvidas frequentes. Visual em bordô e creme, como uma landing page de infoproduto.">
 <meta name="description" content="Entre Nós: baralho terapêutico com 100 cartas para enriquecer suas sessões e aprofundar o processo terapêutico.">
 <!--
   RAFAEL: versão inicial da página de venda.
   - Botões de compra apontam para #oferta. Trocar pelo link do checkout em CHECKOUT (script no fim).
-  - Complementos (versão para imprimir e kit) entram como order bump no checkout.
+  - Complementos (versão para imprimir R$ 4,90 e kit R$ 7,90) aparecem SÓ no checkout, como order bump (pedido da Brunna: a página não fala deles).
+  - Títulos das seções: descritivos, dizendo o que vem ali (pedido da Brunna), nada de frase poética.
   - Imagens em img/ geradas por ../imagens-venda.js (cartas) e a partir dos PDFs.
 -->
 <style>
@@ -59,9 +60,9 @@ p{margin:0}
 .hero .in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"txt fan" "cta fan";column-gap:40px;align-items:center}
 .hero .txt{grid-area:txt;align-self:end;position:relative;z-index:2}.hero .fan{grid-area:fan}.hero .cta{grid-area:cta;align-self:start}
 .hero .kick{font-size:14px;font-weight:600;letter-spacing:.04em;color:#F2C9C2}
-.hero h1{font-size:clamp(34px,4.6vw,60px);margin-top:12px;line-height:1.08}
+.hero h1{font-size:clamp(32px,4.2vw,56px);line-height:1.1}
 .hero h1 em{color:#F2C9C2}
-.hero .sub{margin-top:16px;font-size:18px;max-width:30ch}
+.hero .sub{margin-top:26px;font-size:18px;max-width:30ch}
 .hero .cta{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .selos{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .selos li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(251,246,240,.35)}
@@ -84,7 +85,7 @@ p{margin:0}
 .dor .it h3{font-size:19px;margin-bottom:10px;color:var(--bordo)}
 .dor .it p{color:var(--soft);font-size:15.5px}
 /* as duas seções têm o mesmo fundo: o espaço entre elas fica menor para não parecer um buraco */
-.dor{padding-bottom:clamp(28px,4vw,48px)}.dor+.band{padding-top:clamp(28px,4vw,48px)}.dor+.band .split{align-items:start}
+.dor{padding-bottom:clamp(28px,4vw,48px)}.sobre{padding-bottom:clamp(28px,4vw,48px)}.sobre+.faq{padding-top:clamp(28px,4vw,48px)}.dor+.band{padding-top:clamp(28px,4vw,48px)}.dor+.band .split{align-items:start}
 .dor .fecho{margin-top:36px;font-size:clamp(18px,2vw,21px);font-weight:600;line-height:1.45;max-width:52ch}
 /* o que é */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
@@ -136,7 +137,21 @@ p{margin:0}
 .sobre .crp{margin-top:8px;font-size:14px;font-weight:600;color:var(--bordo)}
 /* oferta */
 .oferta{background:linear-gradient(170deg,var(--bordo),var(--deep));color:var(--on)}
-.card-of{max-width:640px;margin:0 auto;text-align:center}
+.card-of{text-align:center}
+/* cartas em 3D: verso na frente, carta com a pergunta atrás */
+.of-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.mock{position:relative;width:100%;max-width:480px;aspect-ratio:1/1.16;margin:0 auto;perspective:1300px}
+.mock::before{content:'';position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,201,194,.32),transparent)}
+.mock img{position:absolute;top:50%;left:50%;width:48%;border-radius:4.5%/3.3%;transform-style:preserve-3d;will-change:transform}
+.m-tras{transform:translate(-14%,-82%) rotateX(8deg) rotateY(-20deg) rotateZ(7deg);
+  filter:drop-shadow(1px 1px 0 #d9c3b7) drop-shadow(1px 1px 0 #cdb3a6) drop-shadow(1px 1px 0 #c2a698) drop-shadow(0 26px 26px rgba(25,4,9,.45))}
+.m-frente{transform:translate(-90%,-12%) rotateX(12deg) rotateY(24deg) rotateZ(-8deg);
+  filter:drop-shadow(-1px 1px 0 #3f0e18) drop-shadow(-1px 1px 0 #3a0c16) drop-shadow(-1px 1px 0 #340b13) drop-shadow(-1px 1px 0 #2e0911) drop-shadow(0 34px 30px rgba(18,3,7,.6))}
+@media(prefers-reduced-motion:no-preference){
+  .m-frente{animation:flutua 6s ease-in-out infinite}.m-tras{animation:flutua2 6s ease-in-out infinite}
+  @keyframes flutua{50%{transform:translate(-90%,-15%) rotateX(9deg) rotateY(20deg) rotateZ(-7deg)}}
+  @keyframes flutua2{50%{transform:translate(-14%,-80%) rotateX(10deg) rotateY(-16deg) rotateZ(6deg)}}}
+@media(max-width:860px){.of-in{grid-template-columns:minmax(0,1fr);gap:28px}.mock{max-width:340px}}
 .card-of h2{font-size:clamp(28px,3.8vw,42px)}
 .inclui{list-style:none;padding:0;margin:28px auto 0;display:grid;gap:12px;text-align:left;max-width:440px}
 .inclui li{display:flex;gap:12px;font-size:16px}
@@ -157,7 +172,7 @@ footer{background:var(--deep);color:var(--on);padding:40px max(5vw,16px);font-si
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:var(--on)}
 @media(max-width:900px){.dor .grid,.formatos{grid-template-columns:minmax(0,1fr)}.split,.sobre .split,.ext{grid-template-columns:minmax(0,1fr)}.paginas{max-width:520px;width:100%;margin:0 auto}}
-@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr)}.fan{height:236px;margin-top:30px}.fan img{width:40vw}.fan .c1{transform:translateX(-104%) rotate(-10deg)}.fan .c3{transform:translateX(4%) rotate(10deg)}}
+@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr)}.fan{height:clamp(190px,56vw,236px);margin-top:26px}.fan img{width:30vw;bottom:8%}.fan .c1{transform:translateX(-100%) rotate(-9deg)}.fan .c3{transform:translateX(0) rotate(9deg)}}
 </style>
 </head>
 <body>
@@ -170,9 +185,8 @@ footer a{color:var(--on)}
 <section class="hero" id="inicio">
   <div class="in">
     <div class="txt">
-      <p class="kick">ENTRE NÓS · BARALHO TERAPÊUTICO</p>
-      <h1>A pergunta certa para <em>abrir</em> qualquer sessão</h1>
-      <p class="sub">100 cartas com perguntas para usar com seus pacientes.</p>
+      <h1>Nunca mais fique sem saber <em>o que perguntar</em> na sessão</h1>
+      <p class="sub">100 cartas com perguntas prontas para usar com seus pacientes.</p>
     </div>
     <div class="fan" aria-hidden="true">
       <img class="c1" src="img/verso.png" alt="">
@@ -188,7 +202,7 @@ footer a{color:var(--on)}
 
 <section class="band dor">
   <div class="wrap">
-    <h2>Nem sempre a conversa <em>começa sozinha</em></h2>
+    <h2>Quando o baralho <em>ajuda na sessão</em></h2>
     <div class="grid">
       <div class="it"><h3>O paciente chega sem assunto</h3><p>A sessão começa com um “não sei do que falar hoje”.</p></div>
       <div class="it"><h3>O tema é difícil de abrir</h3><p>Ciúmes, família, autoestima: temas que pedem uma entrada mais leve.</p></div>
@@ -200,7 +214,7 @@ footer a{color:var(--on)}
 <section class="band">
   <div class="wrap split">
     <div>
-      <h2>Um baralho pronto para <em>abrir e usar</em></h2>
+      <h2>O que você recebe <em>no PDF</em></h2>
       <ul class="lista">
         <li>100 cartas numeradas, fáceis de ler na tela</li>
         <li>7 temas, do amor aos valores</li>
@@ -217,10 +231,10 @@ footer a{color:var(--on)}
 
 <section class="band temas">
   <div class="wrap">
-    <h2>Do amor ao que dá <em>sentido</em> à vida</h2>
+    <h2>Os <em>7 temas</em> do baralho</h2>
     <div class="chips" id="chips"></div>
     <div class="galbar" style="margin-top:56px">
-      <h3 style="font-size:clamp(28px,3vw,36px)">Algumas cartas do baralho</h3>
+      <h3 style="font-size:clamp(28px,3vw,36px)">Veja algumas cartas do baralho</h3>
       <div class="nav"><button type="button" id="prev" aria-label="Cartas anteriores">‹</button><button type="button" id="next" aria-label="Próximas cartas">›</button></div>
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Exemplos de cartas"></div>
@@ -229,7 +243,7 @@ footer a{color:var(--on)}
 
 <section class="band">
   <div class="wrap">
-    <h2>Três jeitos de levar o baralho <em>para a sessão</em></h2>
+    <h2>Como usar o baralho <em>na sessão</em></h2>
     <div class="formatos">
       <div><b>O paciente escolhe</b><p>Peça um número de 1 a 100 e leia a carta.</p></div>
       <div><b>Sorteio</b><p>O acaso traz temas que não apareceriam sozinhos.</p></div>
@@ -238,33 +252,25 @@ footer a{color:var(--on)}
   </div>
 </section>
 
-<section class="band extras" id="complementos">
-  <div class="wrap">
-    <h2>Dois complementos que você pode <em>adicionar no checkout</em></h2>
-    <div class="ext">
-      <article class="box">
-        <span class="tag">Versão para imprimir</span>
-        <h3>As cartas em papel, no tamanho de um baralho</h3>
-        <p class="preco">+ <span class="price">R$ 4,90</span> no checkout</p>
-        <p>Nove cartas por folha A4, com marcas de corte e verso. Para o atendimento presencial.</p>
-        <div class="thumbs dois">
-          <img src="img/imprimir-frente.jpg" alt="Folha com nove cartas e marcas de corte">
-          <img src="img/imprimir-verso.jpg" alt="Folha com o verso das cartas">
-        </div>
-      </article>
-      <article class="box">
-        <span class="tag">Kit de exercícios terapêuticos</span>
-        <h3>10 exercícios para aprofundar o que as cartas abrem</h3>
-        <p class="preco">+ <span class="price">R$ 7,90</span> no checkout</p>
-        <p>Cada exercício tem um guia para você, uma página para o paciente e uma folha para preencher.</p>
-        <div class="thumbs">
-          <img src="img/kit-psicologo.jpg" alt="Página do kit para o psicólogo">
-          <img src="img/kit-paciente.jpg" alt="Página do kit para o paciente">
-          <img src="img/kit-folha.jpg" alt="Folha de exercício para preencher">
-        </div>
-        <ul class="exs" id="exs"></ul>
-      </article>
-    </div>
+
+<section class="band oferta" id="oferta">
+  <div class="of-in">
+  <div class="mock" aria-hidden="true">
+    <img class="m-tras" src="img/carta-67.png" alt="">
+    <img class="m-frente" src="img/verso.png" alt="">
+  </div>
+  <div class="card-of">
+    <h2>Baralho Entre Nós: <em>100 cartas em PDF</em></h2>
+    <ul class="inclui">
+      <li>100 cartas em PDF, numeradas e organizadas em 7 temas</li>
+      <li>Sumário clicável e página com orientações de uso</li>
+      <li>Pronto para usar no atendimento online ou presencial</li>
+    </ul>
+    <p class="valor"><small>R$</small>14,90</p>
+    <!-- RAFAEL: este é o botão principal; o script troca o href pelo CHECKOUT quando ele for preenchido -->
+    <a class="btn compra" href="#oferta" style="margin-top:18px">Quero o meu baralho</a>
+    <p class="obs">Acesso imediato ao PDF depois da compra.</p>
+  </div>
   </div>
 </section>
 
@@ -279,21 +285,6 @@ footer a{color:var(--on)}
         <p>Reuni no Entre Nós as perguntas que mais abrem conversas no meu consultório.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band oferta" id="oferta">
-  <div class="card-of">
-    <h2>Entre Nós, <em>baralho terapêutico</em></h2>
-    <ul class="inclui">
-      <li>100 cartas em PDF, numeradas e organizadas em 7 temas</li>
-      <li>Sumário clicável e página com orientações de uso</li>
-      <li>Pronto para usar no atendimento online ou presencial</li>
-    </ul>
-    <p class="valor"><small>R$</small>14,90</p>
-    <!-- RAFAEL: este é o botão principal; o script troca o href pelo CHECKOUT quando ele for preenchido -->
-    <a class="btn compra" href="#oferta" style="margin-top:18px">Quero o meu baralho</a>
-    <p class="obs">No checkout, você pode adicionar a versão para imprimir (<span class="price">R$ 4,90</span>) e o kit de exercícios (<span class="price">R$ 7,90</span>).</p>
   </div>
 </section>
 
@@ -346,16 +337,10 @@ footer a{color:var(--on)}
   const solta = () => { if (!ini) return; ini = null; const l = gal.scrollLeft; gal.classList.remove('arrastando'); gal.scrollLeft = l; const f = gal.querySelector('figure'); if (f) gal.scrollTo({ left: Math.round(l / (f.offsetWidth + 22)) * (f.offsetWidth + 22), behavior: 'smooth' }); };
   gal.addEventListener('pointerup', solta); gal.addEventListener('pointercancel', solta);
   gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') passo(1); if (e.key === 'ArrowLeft') passo(-1); });
-
-  const exs = ['O ciclo do ciúme', 'Esse pensamento me ajuda ou me prende?', 'O que eu diria a alguém que amo', 'Mapa de limites', 'Abrindo espaço para a emoção',
-    'Bússola de valores', 'Comunicação assertiva', 'Mapa de mim', 'O que eu trouxe da minha família', 'Eu dentro da relação'];
-  const item = (t, i) => `<li><span>${i + 1}</span>${t}</li>`;
-  document.getElementById('exs').innerHTML = `<li><ol>${exs.slice(0, 5).map(item).join('')}</ol></li><li><ol start="6">${exs.slice(5).map((t, i) => item(t, i + 5)).join('')}</ol></li>`;
-
   const faq = [
     ['Como recebo o material?', 'O Entre Nós é um arquivo em PDF. Depois da compra, você recebe o acesso para baixar e pode usar no computador, no tablet ou no celular.'],
     ['Funciona no atendimento online?', 'Sim. Basta compartilhar a tela. O sumário é clicável e leva direto à carta escolhida, e as cartas aparecem quatro por página, em letra grande.'],
-    ['Posso imprimir as cartas?', 'O PDF principal foi pensado para a tela. Para ter as cartas em papel, no tamanho de um baralho, adicione a versão para imprimir no checkout, por R$ 4,90: ela vem com marcas de corte e com o verso das cartas.'],
+    ['Posso imprimir as cartas?', 'Sim. O PDF foi pensado para a tela, mas também pode ser impresso.'],
     ['Preciso trabalhar com ACT para usar?', 'Não. As perguntas foram inspiradas na Terapia de Aceitação e Compromisso, mas não usam termos técnicos. Você pode adaptar a linguagem ao seu paciente e à sua abordagem.'],
     ['As perguntas servem para qualquer paciente?', 'As cartas usam linguagem neutra em gênero e abordam temas comuns na clínica. Cabe a você escolher as que fazem sentido para cada pessoa e cada momento, e o paciente sempre pode pular uma carta.'],
     ['Posso compartilhar com colegas?', 'O material é para uso individual, no seu consultório. É proibida a reprodução, venda e distribuição.'],
