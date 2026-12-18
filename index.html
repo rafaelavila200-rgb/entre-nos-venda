@@ -122,7 +122,7 @@ p{margin:0}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .thumbs img{border-radius:6px;border:1px solid var(--line);box-shadow:0 14px 24px -18px rgba(60,10,20,.5)}
 .thumbs.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
-.exs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:14px}
+.exs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 16px;font-size:14px}
 .exs li{display:flex;gap:8px}.exs li span{color:var(--bordo);font-weight:700;min-width:1.4em}
 /* sobre */
 .sobre .split{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
@@ -154,7 +154,7 @@ footer{background:var(--deep);color:var(--on);padding:40px max(5vw,16px);font-si
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:var(--on)}
 @media(max-width:900px){.dor .grid,.formatos{grid-template-columns:minmax(0,1fr)}.split,.sobre .split,.ext{grid-template-columns:minmax(0,1fr)}.paginas{max-width:520px;width:100%;margin:0 auto}}
-@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr)}.fan{height:236px;margin-top:30px}.fan img{width:40vw}.fan .c1{transform:translateX(-104%) rotate(-10deg)}.fan .c3{transform:translateX(4%) rotate(10deg)}}
+@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}.fan{height:236px;margin-top:30px}.fan img{width:40vw}.fan .c1{transform:translateX(-104%) rotate(-10deg)}.fan .c3{transform:translateX(4%) rotate(10deg)}}
 </style>
 </head>
 <body>
