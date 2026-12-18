@@ -105,6 +105,10 @@ p{margin:0}
 /* galeria */
 .gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 0 16px;scrollbar-width:thin}
 .gal figure{flex:0 0 clamp(200px,calc((100% - 88px) / 5),280px);margin:0;scroll-snap-align:start}
+@media(prefers-reduced-motion:no-preference){
+  .js .gal figure{opacity:0;transform:translateX(70px)}
+  .gal.entrou figure{animation:entra .75s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--i) * .13s)}
+  @keyframes entra{from{opacity:0;transform:translateX(70px) rotate(3deg)}to{opacity:1;transform:none}}}
 .gal img{width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .gal{cursor:grab;overscroll-behavior-x:contain}.gal.arrastando{cursor:grabbing;scroll-snap-type:none}
 .galbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -151,7 +155,8 @@ p{margin:0}
   .m-frente{animation:flutua 6s ease-in-out infinite}.m-tras{animation:flutua2 6s ease-in-out infinite}
   @keyframes flutua{50%{transform:translate(-90%,-15%) rotateX(9deg) rotateY(20deg) rotateZ(-7deg)}}
   @keyframes flutua2{50%{transform:translate(-14%,-80%) rotateX(10deg) rotateY(-16deg) rotateZ(6deg)}}}
-@media(max-width:860px){.of-in{grid-template-columns:minmax(0,1fr);gap:28px}.mock{max-width:340px}}
+@media(max-width:860px){.of-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}.card-of{display:contents}
+  .card-of h2{order:1}.inclui{order:2}.mock{order:3;max-width:200px;margin:16px auto 0}.valor{order:4;margin-top:8px}.compra{order:5}.oferta .obs{order:6}}
 .card-of h2{font-size:clamp(28px,3.8vw,42px)}
 .inclui{list-style:none;padding:0;margin:28px auto 0;display:grid;gap:12px;text-align:left;max-width:440px}
 .inclui li{display:flex;gap:12px;font-size:16px}
@@ -172,7 +177,7 @@ footer{background:var(--deep);color:var(--on);padding:40px max(5vw,16px);font-si
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 footer a{color:var(--on)}
 @media(max-width:900px){.dor .grid,.formatos{grid-template-columns:minmax(0,1fr)}.split,.sobre .split,.ext{grid-template-columns:minmax(0,1fr)}.paginas{max-width:520px;width:100%;margin:0 auto}}
-@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr)}.fan{height:clamp(190px,56vw,236px);margin-top:26px}.fan img{width:30vw;bottom:8%}.fan .c1{transform:translateX(-100%) rotate(-9deg)}.fan .c3{transform:translateX(0) rotate(9deg)}}
+@media(max-width:600px){.top .btn span{display:none}.exs{grid-template-columns:minmax(0,1fr)}.fan{height:clamp(190px,56vw,236px);margin-top:12px}.hero .cta{margin-top:22px}.fan img{width:30vw;bottom:8%}.fan .c1{transform:translateX(-100%) rotate(-9deg)}.fan .c3{transform:translateX(0) rotate(9deg)}}
 </style>
 </head>
 <body>
@@ -186,7 +191,7 @@ footer a{color:var(--on)}
   <div class="in">
     <div class="txt">
       <h1>Nunca mais fique sem saber <em>o que perguntar</em> na sessão</h1>
-      <p class="sub">100 cartas com perguntas prontas para usar com seus pacientes.</p>
+      <p class="sub">100 cartas com perguntas prontas para usar com seus pacientes na terapia.</p>
     </div>
     <div class="fan" aria-hidden="true">
       <img class="c1" src="img/verso.png" alt="">
@@ -234,7 +239,7 @@ footer a{color:var(--on)}
     <h2>Os <em>7 temas</em> do baralho</h2>
     <div class="chips" id="chips"></div>
     <div class="galbar" style="margin-top:56px">
-      <h3 style="font-size:clamp(28px,3vw,36px)">Veja algumas cartas do baralho</h3>
+      <h3 style="font-size:clamp(28px,3vw,36px)">Veja alguns exemplos de cartas</h3>
       <div class="nav"><button type="button" id="prev" aria-label="Cartas anteriores">‹</button><button type="button" id="next" aria-label="Próximas cartas">›</button></div>
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Exemplos de cartas"></div>
@@ -245,8 +250,8 @@ footer a{color:var(--on)}
   <div class="wrap">
     <h2>Como usar o baralho <em>na sessão</em></h2>
     <div class="formatos">
-      <div><b>O paciente escolhe</b><p>Peça um número de 1 a 100 e leia a carta.</p></div>
-      <div><b>Sorteio</b><p>O acaso traz temas que não apareceriam sozinhos.</p></div>
+      <div><b>O paciente escolhe o número</b><p>Peça um número de 1 a 100 e leia a carta.</p></div>
+      <div><b>Sorteio</b><p>Sorteie um número de 1 a 100 (num app, em papelzinhos ou nos dados) e leia a carta sorteada.</p></div>
       <div><b>Por tema</b><p>Escolha pelo sumário a pergunta do momento.</p></div>
     </div>
   </div>
@@ -322,7 +327,10 @@ footer a{color:var(--on)}
     ['09', 'O que é sucesso para você, sem usar a régua dos outros?'],
   ];
   const gal = document.getElementById('gal');
-  gal.innerHTML = cartas.map(([n, q]) => `<figure><img src="img/carta-${n}.png" alt="Carta ${n}: ${q}" loading="lazy"></figure>`).join('');
+  gal.innerHTML = cartas.map(([n, q], i) => `<figure style="--i:${i}"><img src="img/carta-${n}.png" alt="Carta ${n}: ${q}" loading="lazy"></figure>`).join('');
+  // as cartas entram em sequência, de lado, na primeira vez que a seção aparece
+  document.documentElement.classList.add('js');
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { gal.classList.add('entrou'); o.disconnect(); } }, { threshold: .25 }).observe(gal);
   const passo = dir => { const f = gal.querySelector('figure'); gal.scrollBy({ left: dir * (f ? f.offsetWidth + 22 : 300), behavior: 'smooth' }); };
   // botões só aparecem quando as cartas não cabem na largura (celular)
   const nav = document.querySelector('.nav');
