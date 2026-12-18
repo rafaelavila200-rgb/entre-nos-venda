@@ -83,6 +83,8 @@ p{margin:0}
 .dor .it{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:28px 26px}
 .dor .it h3{font-size:19px;margin-bottom:10px;color:var(--bordo)}
 .dor .it p{color:var(--soft);font-size:15.5px}
+/* as duas seções têm o mesmo fundo: o espaço entre elas fica menor para não parecer um buraco */
+.dor{padding-bottom:clamp(28px,4vw,48px)}.dor+.band{padding-top:clamp(28px,4vw,48px)}.dor+.band .split{align-items:start}
 .dor .fecho{margin-top:36px;font-size:clamp(18px,2vw,21px);font-weight:600;line-height:1.45;max-width:52ch}
 /* o que é */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
